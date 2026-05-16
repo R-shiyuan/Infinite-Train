@@ -123,12 +123,14 @@ public class VNDialogueUI : MonoBehaviour
                 {
                     leftCharacter.gameObject.SetActive(true);
                     leftCharacter.sprite = portrait;
+                    leftCharacter.preserveAspect = true;
                     lastLeftSprite = portrait;
                 }
                 else
                 {
                     rightCharacter.gameObject.SetActive(true);
                     rightCharacter.sprite = portrait;
+                    rightCharacter.preserveAspect = true;
                     lastRightSprite = portrait;
                 }
             }
