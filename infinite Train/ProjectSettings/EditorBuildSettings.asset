@@ -50,4 +50,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Scene_Game_KickJar.unity
     guid: cbf001dccfca4f042b0dc2f4e7e811c0
+  - enabled: 1
+    path: Assets/Scenes/Scene_Game_EyeSee.unity
+    guid: 566e9f5ad579e2149bfb2ddba7b91011
+  - enabled: 1
+    path: Assets/Scenes/Scene_Game_EatApple.unity
+    guid: 60c5e76111945a147a50c4b73b4e8948
   m_configObjects: {}
