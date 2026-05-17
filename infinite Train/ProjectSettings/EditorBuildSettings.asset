@@ -56,4 +56,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Scene_Game_EatApple.unity
     guid: 60c5e76111945a147a50c4b73b4e8948
+  - enabled: 1
+    path: Assets/Scenes/Scene_Game_Lipstick.unity
+    guid: 511a3cae3c0dbb340aa80e3666ef6d6e
+  - enabled: 1
+    path: Assets/Scenes/Scene_Game_Comic.unity
+    guid: df9433c36a4bb574a96c3460744d6b35
   m_configObjects: {}
