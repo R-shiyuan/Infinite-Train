@@ -18,9 +18,6 @@ public class CinemaTransitionManager : MonoBehaviour
     [Range(0.3f, 1f)] public float targetScreenWidthRatio = 0.7f;
     public float targetAspect = 16f / 9f;
 
-    // 事件：动画完成
-    public System.Action OnCinemaReady;
-
     // 内部变量
     private Camera mainCamera;
     private CameraFollow cameraFollow;
@@ -30,9 +27,6 @@ public class CinemaTransitionManager : MonoBehaviour
     private Image fullscreenMask;
     private Canvas screenCanvas;
     private Image windowScreen;
-    private Transform targetWindow;
-    private Sprite memorySprite;
-    private DialogueTreeController cachedDialogue;
     private bool isPlaying = false;
 
     void Awake()
@@ -40,7 +34,7 @@ public class CinemaTransitionManager : MonoBehaviour
         if (Instance == null)
         {
             Instance = this;
-            DontDestroyOnLoad(gameObject); // ⭐必须加
+            DontDestroyOnLoad(gameObject);
         }
         else if (Instance != this)
         {
@@ -49,69 +43,70 @@ public class CinemaTransitionManager : MonoBehaviour
         }
     }
 
-   
-
-
-
     void Start()
     {
         mainCamera = Camera.main;
         if (mainCamera != null)
             cameraFollow = mainCamera.GetComponent<CameraFollow>();
     }
+
     private void EnsureCamera()
     {
         if (mainCamera == null)
         {
             mainCamera = Camera.main;
         }
-
         if (cameraFollow == null && mainCamera != null)
         {
             cameraFollow = mainCamera.GetComponent<CameraFollow>();
         }
     }
-    public void Play(Transform window, Sprite memory, DialogueTreeController dc)
+
+    // 原有方法：兼容 DialogueTreeController
+    public void Play(Transform window, Sprite targetSprite, DialogueTreeController dc)
     {
         if (isPlaying) return;
-
-        targetWindow = window;
-        memorySprite = memory;
-        cachedDialogue = dc;
-
-        StartCoroutine(PlayCoroutine());
+        StartCoroutine(PlayCoroutine(window, targetSprite, () => dc?.StartDialogue()));
     }
 
-    public void End()
+    // 新增方法：支持 Action 回调
+    public void Play(Transform window, Sprite targetSprite, System.Action onReady)
     {
-        if (!isPlaying) return;
-        StartCoroutine(ExitCoroutine());
+        if (isPlaying) return;
+        StartCoroutine(PlayCoroutine(window, targetSprite, onReady));
     }
 
-    private IEnumerator PlayCoroutine()
+    // 核心协程（统一实现）
+    private IEnumerator PlayCoroutine(Transform window, Sprite targetSprite, System.Action onReady)
     {
         EnsureCamera();
 
         if (mainCamera == null)
         {
             Debug.LogError("CinemaTransitionManager: 找不到主摄像机");
+            onReady?.Invoke();
             yield break;
         }
+
         isPlaying = true;
         Debug.Log("播放车窗电影效果...");
 
+        // 记录原始相机状态
         originalCamPos = mainCamera.transform.position;
         originalCamSize = mainCamera.orthographicSize;
         if (cameraFollow != null) cameraFollow.enabled = false;
         if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(false);
 
+        // 创建 UI 元素
         CreateMaskCanvas();
         CreateScreenCanvas();
 
-        windowScreen.sprite = memorySprite;
+        // 设置银幕图片（使用传入的 Sprite）
+        windowScreen.sprite = targetSprite;
         windowScreen.color = new Color(1, 1, 1, 0);
 
-        Rect startRect = GetWindowScreenRect(targetWindow);
+        // 计算车窗矩形和最终目标矩形
+        Rect startRect = GetWindowScreenRect(window);
         float targetWidth = Screen.width * targetScreenWidthRatio;
         float targetHeight = targetWidth / targetAspect;
         Rect targetRect = new Rect(
@@ -121,7 +116,7 @@ public class CinemaTransitionManager : MonoBehaviour
             targetHeight
         );
 
-        Vector3 targetCamPos = targetWindow.position + cameraOffset;
+        Vector3 targetCamPos = window.position + cameraOffset;
         float targetCamSize = finalOrthoSize;
 
         float elapsed = 0f;
@@ -131,9 +126,11 @@ public class CinemaTransitionManager : MonoBehaviour
             float t = elapsed / pushDuration;
             float smoothT = eleganceCurve.Evaluate(t);
 
+            // 相机移动
             mainCamera.transform.position = Vector3.Lerp(originalCamPos, targetCamPos, smoothT);
             mainCamera.orthographicSize = Mathf.Lerp(originalCamSize, targetCamSize, smoothT);
 
+            // 遮罩淡入
             if (fullscreenMask != null)
             {
                 Color c = fullscreenMask.color;
@@ -141,12 +138,14 @@ public class CinemaTransitionManager : MonoBehaviour
                 fullscreenMask.color = c;
             }
 
+            // 银幕缩放
             float curX = Mathf.Lerp(startRect.x, targetRect.x, smoothT);
             float curY = Mathf.Lerp(startRect.y, targetRect.y, smoothT);
             float curW = Mathf.Lerp(startRect.width, targetRect.width, smoothT);
             float curH = Mathf.Lerp(startRect.height, targetRect.height, smoothT);
             SetWindowScreenRect(new Rect(curX, curY, curW, curH));
 
+            // 银幕淡入
             if (windowScreen != null)
             {
                 Color c = windowScreen.color;
@@ -156,19 +155,24 @@ public class CinemaTransitionManager : MonoBehaviour
             yield return null;
         }
 
+        // 确保最终状态精确
         mainCamera.transform.position = targetCamPos;
         mainCamera.orthographicSize = targetCamSize;
         SetWindowScreenRect(targetRect);
-
         if (fullscreenMask != null) fullscreenMask.color = new Color(0, 0, 0, maskAlpha);
         if (windowScreen != null) windowScreen.color = Color.white;
 
-        // --- 修复点 2：动画结束，手动唤醒对话 ---
-        Debug.Log("车窗动画完成，打开对话UI");
+        Debug.Log("车窗动画完成，调用回调");
+        onReady?.Invoke();
 
-        OnCinemaReady?.Invoke();
+        // 注意：不在这里设置 isPlaying = false，因为 End() 会清理并重置标志
     }
 
+    public void End()
+    {
+        if (!isPlaying) return;
+        StartCoroutine(ExitCoroutine());
+    }
 
     private IEnumerator ExitCoroutine()
     {
@@ -202,8 +206,10 @@ public class CinemaTransitionManager : MonoBehaviour
             yield return null;
         }
 
+        // 恢复相机和玩家控制
         if (cameraFollow != null) cameraFollow.enabled = true;
         if (PlayerController.Instance != null) PlayerController.Instance.SetCanMove(true);
+
         CleanupUI();
         isPlaying = false;
     }
@@ -235,7 +241,7 @@ public class CinemaTransitionManager : MonoBehaviour
         GameObject go = new GameObject("ScreenCanvas");
         screenCanvas = go.AddComponent<Canvas>();
         screenCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        screenCanvas.sortingOrder = 200; // 这里的层级是 200
+        screenCanvas.sortingOrder = 200;
 
         GameObject screenImg = new GameObject("WindowScreen");
         screenImg.transform.SetParent(go.transform, false);
