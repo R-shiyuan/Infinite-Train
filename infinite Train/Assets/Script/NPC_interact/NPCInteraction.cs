@@ -3,35 +3,22 @@ using UnityEngine;
 public class NPCInteraction : MonoBehaviour, Interactable
 {
     private NPC npc;
-    private NPCPlotController plotController;
+    private NPCStageController controller;
 
-    void Awake()
+    private void Awake()
     {
         npc = GetComponent<NPC>();
-        plotController = GetComponent<NPCPlotController>();
+        controller = GetComponent<NPCStageController>();
     }
 
     public void OnInteract()
     {
-        if (npc == null)
-        {
-            Debug.LogError("NPC 不存在");
-            return;
-        }
+        if (npc == null || controller == null) return;
+        if (!gameObject.activeInHierarchy) return;
 
-        if (!npc.CanInteract())
-        {
-            return;
-        }
-
-        if (plotController == null)
-        {
-            Debug.LogError("NPCPlotController 不存在");
-            return;
-        }
+        if (!controller.CanInteract()) return;
 
         npc.BeginConversation();
-
-        plotController.OnNPCClick();
+        controller.Trigger();
     }
 }
