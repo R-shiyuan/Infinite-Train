@@ -133,6 +133,7 @@ GameObject:
   - component: {fileID: 130236377}
   - component: {fileID: 130236376}
   - component: {fileID: 130236375}
+  - component: {fileID: 130236378}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -214,6 +215,50 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &130236378
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 130236374}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a79441f348de89743a2939f4d699eac1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_RenderShadows: 1
+  m_RequiresDepthTextureOption: 2
+  m_RequiresOpaqueTextureOption: 2
+  m_CameraType: 0
+  m_Cameras: []
+  m_RendererIndex: -1
+  m_VolumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  m_VolumeTrigger: {fileID: 0}
+  m_VolumeFrameworkUpdateModeOption: 2
+  m_RenderPostProcessing: 0
+  m_Antialiasing: 0
+  m_AntialiasingQuality: 2
+  m_StopNaN: 0
+  m_Dithering: 0
+  m_ClearDepth: 1
+  m_AllowXRRendering: 1
+  m_AllowHDROutput: 1
+  m_UseScreenCoordOverride: 0
+  m_ScreenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  m_ScreenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  m_RequiresDepthTexture: 0
+  m_RequiresColorTexture: 0
+  m_Version: 2
+  m_TaaSettings:
+    m_Quality: 3
+    m_FrameInfluence: 0.1
+    m_JitterScale: 1
+    m_MipBias: 0
+    m_VarianceClampScale: 0.9
+    m_ContrastAdaptiveSharpening: 0
 --- !u!1 &214216006
 GameObject:
   m_ObjectHideFlags: 0
@@ -396,8 +441,8 @@ Transform:
   m_GameObject: {fileID: 1346706496}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.42, y: -0.18366933, z: 0}
-  m_LocalScale: {x: 6.7276, y: 6.7276, z: 6.7276}
+  m_LocalPosition: {x: -0.42, y: 0.58, z: 0}
+  m_LocalScale: {x: 7.950678, y: 7.950678, z: 7.950678}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -459,17 +504,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b2a00b5e0e0c3db40964dd0fd8448d29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rippleColor: {r: 0.92, g: 0.08, b: 0.18, a: 0.85}
-  duration: 0.45
-  startScale: 0.15
-  endScale: 1.5
-  endAlpha: 0.35
-  localOffset: {x: 0, y: 0, z: -0.01}
+  stampColor: {r: 1, g: 0, b: 0.07731962, a: 1}
+  duration: 20
+  startScale: 0.5
+  endScale: 1
+  endAlpha: 0.507
+  surfaceZOffset: -0.01
   innerHole: 0
   radialPower: 1.4
   edgeSoftness: 0.18
   textureSize: 256
-  restartIfClickedAgain: 1
   VicBoard: {fileID: 214216010}
 --- !u!1 &1674331417
 GameObject:
@@ -574,7 +618,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 29, y: -378}
+  m_AnchoredPosition: {x: 29, y: -438.3}
   m_SizeDelta: {x: 160, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1735339442
@@ -732,7 +776,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.6533067, y: -26.9}
+  m_AnchoredPosition: {x: 0.6533067, y: -11.2}
   m_SizeDelta: {x: 16.19, y: 30}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &135882155657268097

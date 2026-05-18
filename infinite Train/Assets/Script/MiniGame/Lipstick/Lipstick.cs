@@ -36,12 +36,12 @@ public class Lipstick : MonoBehaviour
         }
     }
 
-    private void OnMouseDown()
+    private void OnMouseDown()  
     {
         PlayAtPointer();
 
         clickCounter++;
-        if (clickCounter == 3 && VicBoard != null)
+        if (clickCounter == 5 && VicBoard != null)
         {
             VicBoard.gameObject.SetActive(true);
         }
