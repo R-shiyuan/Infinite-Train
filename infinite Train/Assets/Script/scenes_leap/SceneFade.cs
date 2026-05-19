@@ -7,6 +7,7 @@ public class SceneFade : MonoBehaviour
 {
     public static SceneFade Instance;
     public static string currentSceneName;
+    public static System.Action OnFadeInComplete;
 
     [Header("淡入淡出时间")]
     public float fadeDuration = 0.6f;
@@ -76,6 +77,7 @@ public class SceneFade : MonoBehaviour
         }
         fadeCanvasGroup.alpha = 0;
         fadeCanvasGroup.blocksRaycasts = false;
+        OnFadeInComplete?.Invoke();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -83,6 +85,8 @@ public class SceneFade : MonoBehaviour
         currentSceneName = scene.name;
         StartCoroutine(PlayFadeIn());
     }
+
+
 
     // ====================== 自动生成全屏 UI 核心逻辑 ======================
     void CreateFadeUI()
