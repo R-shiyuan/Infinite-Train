@@ -1,15 +1,17 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class PresenceController : MonoBehaviour
 {
-    [Header("设置条件")]
-    public string objectID;
-    public string finishedKey;
-    public string unlockedKey;
+    [Header("完成后隐藏（StageID）")]
+    public string finishedStageID;
+
+    [Header("未解锁不显示（StageID）")]
+    public string unlockStageID;
 
     private bool hasProcessedDisappearance = false;
     private bool isFading = false;
+
     private Collider2D myCollider;
     private SpriteRenderer sr;
 
@@ -19,85 +21,57 @@ public class PresenceController : MonoBehaviour
         sr = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private IEnumerator Start()
+    private void Start()
     {
-        yield return null;
-
-        if (GlobalManager.Instance != null)
-        {
-            GlobalManager.Instance.OnWorldStateChanged += HandleStateChanged;
-
-            // --- 核心优化点：初始化时的瞬时检查 ---
-            bool isFinished = GlobalManager.Instance.GetWorldState(finishedKey);
-            if (isFinished)
-            {
-                // 如果已完成，直接隐藏，标记为已处理，不播放淡出
-                hasProcessedDisappearance = true;
-                if (sr != null) sr.enabled = false;
-                if (myCollider != null) myCollider.enabled = false;
-            }
-            else
-            {
-                CheckPresence();
-            }
-        }
-    }
-
-    private void OnDisable()
-    {
-        if (GlobalManager.Instance != null)
-            GlobalManager.Instance.OnWorldStateChanged -= HandleStateChanged;
-    }
-
-    private void HandleStateChanged(string key, bool value)
-    {
-        if (key == finishedKey || key == unlockedKey)
-        {
-            CheckPresence();
-        }
+        InvokeRepeating(nameof(CheckPresence), 0f, 0.5f);
     }
 
     public void CheckPresence()
     {
-        bool isFinished = GlobalManager.Instance.GetWorldState(finishedKey);
-        bool isUnlocked = GlobalManager.Instance.GetWorldState(unlockedKey, true);
+        if (StoryManager.Instance == null) return;
 
-        if (isFinished)
+        bool finished = !string.IsNullOrEmpty(finishedStageID)
+                        && StoryManager.Instance.HasStagePlayed(finishedStageID);
+
+        bool unlocked = string.IsNullOrEmpty(unlockStageID)
+                        || StoryManager.Instance.HasStagePlayed(unlockStageID);
+
+        if (finished)
         {
-            // 如果还没淡出过，则触发淡出；否则直接保持隐藏
             if (!hasProcessedDisappearance && !isFading)
             {
                 hasProcessedDisappearance = true;
                 StartCoroutine(FadeOutAndDisable());
             }
+            return;
         }
-        else
-        {
-            // 重置状态
-            hasProcessedDisappearance = false;
-            if (myCollider != null) myCollider.enabled = isUnlocked;
-            if (sr != null) sr.enabled = isUnlocked;
-            gameObject.SetActive(true);
-        }
+
+        bool visible = unlocked;
+
+        if (myCollider != null) myCollider.enabled = visible;
+        if (sr != null) sr.enabled = visible;
     }
 
     private IEnumerator FadeOutAndDisable()
     {
         isFading = true;
-        float duration = 1.0f;
-        float elapsed = 0;
-        Color startColor = sr.color;
 
-        while (elapsed < duration)
+        float duration = 1f;
+        float t = 0f;
+
+        Color c = sr.color;
+
+        while (t < duration)
         {
-            elapsed += Time.deltaTime;
-            float alpha = Mathf.Lerp(1, 0, elapsed / duration);
-            sr.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+            t += Time.deltaTime;
+            float a = Mathf.Lerp(1, 0, t / duration);
+            sr.color = new Color(c.r, c.g, c.b, a);
             yield return null;
         }
 
         if (sr != null) sr.enabled = false;
         if (myCollider != null) myCollider.enabled = false;
+
         isFading = false;
     }
 }

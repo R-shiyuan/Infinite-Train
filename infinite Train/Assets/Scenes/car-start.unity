@@ -255,6 +255,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &509412909 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 846553690115565602, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+  m_PrefabInstance: {fileID: 677724551}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &677724551
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -263,6 +268,42 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: npcID
+      value: Parent_Car1
+      objectReference: {fileID: 0}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: plotID
+      value: Parent_Car1_Talk1
+      objectReference: {fileID: 0}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: npcVisual
+      value: 
+      objectReference: {fileID: 509412909}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: currentStage
+      value: 
+      objectReference: {fileID: 11400000, guid: d9ea732180a1e2e48815e85e18e20f3e, type: 2}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: interactIcon
+      value: 
+      objectReference: {fileID: 1071380513}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: visibleConditions.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: interactConditions.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: visibleConditions.Array.data[0]
+      value: Stage_Parent_Car1_Visit1
+      objectReference: {fileID: 0}
+    - target: {fileID: 365993598666239791, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: interactConditions.Array.data[0]
+      value: Stage_Parent_Car1_Visit1
+      objectReference: {fileID: 0}
     - target: {fileID: 846553690115565602, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
       propertyPath: m_Name
       value: Parent
@@ -307,6 +348,38 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: objectID
+      value: Parent_Car1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: finishedKey
+      value: Stage_Parent_Car1_Visit2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: unlockedKey
+      value: Stage_Parent_Car1_Visit1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: unlockStageID
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: finishedStageID
+      value: Stage_Parent_Car1_Visit2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8428198380402894657, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: plotID
+      value: Parent_Car1_Talk1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8428198380402894657, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: stageID
+      value: Stage_Parent_Car1_Talk1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8428198380402894657, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: startStage
+      value: 
+      objectReference: {fileID: 11400000, guid: d9ea732180a1e2e48815e85e18e20f3e, type: 2}
     - target: {fileID: 8646193456304038129, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
       propertyPath: _serializedBlackboard
       value: '{"_variables":{"plotID":{"_value":"parent_D1_0","_name":"plotID","_id":"880c018c-9b6a-4af5-bcf3-e36dd69b0f9d","$type":"NodeCanvas.Framework.Variable`1[[System.String,
@@ -487,6 +560,11 @@ MonoBehaviour:
     m_MipBias: 0
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
+--- !u!1 &1071380513 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 6882948535088389126, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+  m_PrefabInstance: {fileID: 677724551}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1298721629
 GameObject:
   m_ObjectHideFlags: 0
@@ -651,7 +729,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 4573348026803808605, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
   m_PrefabInstance: {fileID: 677724551}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 509412909}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 0ad64dd2c4e0ec74db43960a4598ee8a, type: 3}
