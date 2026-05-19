@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class NPCPlotController : MonoBehaviour
 {
@@ -54,10 +55,16 @@ public class NPCPlotController : MonoBehaviour
                 break;
 
             case PlotStepType.MiniGame:
-                MiniGameManager.Instance.Play(
-                    step.miniGameID,
-                    OnStepFinished
-                );
+                string currentScene = SceneManager.GetActiveScene().name;
+                MiniGameManager.Instance.Play(step.miniGameID, currentScene, () =>
+                {
+                    // 可选：设置解锁标志
+                    if (!string.IsNullOrEmpty(step.unlockKey))
+                        GlobalManager.Instance.SetWorldState(step.unlockKey, true);
+
+                    // 必须调用，以继续后续步骤
+                    OnStepFinished();
+                });
                 break;
 
             case PlotStepType.UnlockNPC:
