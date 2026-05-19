@@ -15,6 +15,9 @@ public class NPC : MonoBehaviour
     [Header("视觉中心（用于距离计算，不指定则自动使用 SpriteRenderer/Collider 中心）")]
     public Transform visualCenter;
 
+    [Header("交互锁定标志（可选）")]
+    public string interactLockFlag = ""; // 如果该标志为 true，则禁止交互
+
     private bool isPlayerNearby = false;
     private bool isMouseOver = false;
     private bool isTalking = false;
@@ -81,10 +84,17 @@ public class NPC : MonoBehaviour
 
     public bool CanInteract()
     {
-        return
-            canInteract &&
-            isPlayerNearby &&
-            !isTalking;
+        // 锁定标志检查（仅当配置了锁定标志且 GlobalManager 存在时）
+        if (!string.IsNullOrEmpty(interactLockFlag) && GlobalManager.Instance != null)
+        {
+            if (GlobalManager.Instance.GetWorldState(interactLockFlag))
+                return false;
+        }
+
+        bool result = canInteract && isPlayerNearby && !isTalking;
+        // 可选：调试日志
+        // Debug.Log($"[NPC] {name} CanInteract: {result} (canInteract={canInteract}, isPlayerNearby={isPlayerNearby}, isTalking={isTalking})");
+        return result;
     }
 
     public void BeginConversation()
@@ -101,6 +111,7 @@ public class NPC : MonoBehaviour
 
     public void EndConversation()
     {
+        Debug.Log($"[NPC] {name} EndConversation called, isTalking was {isTalking}");
         isTalking = false;
 
         RefreshHighlightState();
