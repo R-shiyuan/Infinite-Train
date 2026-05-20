@@ -62,7 +62,7 @@ public class Lines_2b : MonoBehaviour
         currentLine.numCapVertices = 8;
         currentLine.sortingOrder = 10;
 
-        SpriteRenderer sr = startBlock.GetComponent<SpriteRenderer>();
+        Blocks_2b sr = startBlock.GetComponent<Blocks_2b>();
         if (sr != null)
         {
             currentLine.startColor = sr.color;
