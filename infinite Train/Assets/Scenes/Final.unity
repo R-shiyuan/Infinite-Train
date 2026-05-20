@@ -485,8 +485,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 33.532776, y: 743}
-  m_SizeDelta: {x: 420.3584, y: 1080}
+  m_AnchoredPosition: {x: 17.6158, y: -1205}
+  m_SizeDelta: {x: 452.1923, y: 1080}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1727317894
 MonoBehaviour:
@@ -501,7 +501,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   rollSpeed: 100
-  waitTime: 5
+  waitTime: 25
+  timer: 0
 --- !u!114 &1727317895
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -522,23 +523,12 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Name1: Speak1
-
-
-    Name2: Speak2
-
-
-    Name3: Speak3
-
-
-    Name4: Speak4
-
-
-    Name5:
-    Speak5'
+  m_text: "\u300A\u5355\u7A0B\u7968\u300B\n\n\u5236\u4F5C\u6210\u5458\u53D1\u8A00\n\n\u7B56\u5212\n\u96EAB:\n\u51B0\u53EF\u4E50\u597D\u559D\n\n\u7F8E\u672F\n\n\u91CE\u9E2D\uFF1A\n\u5916\u9762\u7684\u4E16\u754C\u9633\u5149\u660E\u5A9A\uFF0C\u4F46\u613F\u80FD\u6EB6\u89E3\u5FC3\u623F\u4EE5\u5185\n\n\u4ED9\u8D1D\u8D1D\u8D1D\u8D1D\u8D1D
+    \uFF1A\n\u5F3A\u70C8\u5EFA\u8BAE\u53D6\u6D88\u65E9\u516B\uFF01\uFF01\uFF01\uFF01\n\n\u7A0B\u5E8F\n\n\u8BC6\u9E22:\n\u5F88\u96BE\u60F3\u8C61520\u662F\u548C\u4EE3\u7801\u8FC7\u7684\u2026\u2026\u54E6\uFF0C\u4E0D\u5BF9\uFF0C\u8FD9\u4E0D\u5C31\u662F\u6211\u7684\u65E5\u5E38\u5417\uFF1F\n\nlucking!
+    \uFF1A\n\u652F\u6301RWBY\u55FC\uFF0C\u652F\u6301RWBY Henceforward\u8C22\u8C22\u55FC\n\nzzz\uFF1A\n520\u53EA\u6709\u6211\u548Cddl\u8FC7\u5417\u545C\u545C\u545C\uFF0C\u8D76\u5B8Cddl\u8981\u7761\u89C9\u4E86\u55B5\n\nShalark\uFF1A\n\u4F60\u4EEC\u7B80\u76F4\u662Fddl\u5927\u795E\n\n"
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
-  m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 090774df6396f114b9ff799775bf72fa, type: 2}
+  m_sharedMaterial: {fileID: -3398178497917282249, guid: 090774df6396f114b9ff799775bf72fa, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
