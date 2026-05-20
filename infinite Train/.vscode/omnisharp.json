@@ -1,0 +1,8 @@
+{
+    "useModernNet": false,
+    "path": "latest",
+    "loggingLevel": "information",
+    "enableMsBuildLoadProjectsOnDemand": false,
+    "enableRoslynAnalyzers": true,
+    "organizeImportsOnFormat": true
+}
