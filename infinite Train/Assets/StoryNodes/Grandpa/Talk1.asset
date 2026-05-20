@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nodeID: Grandpa_Talk1
   nodeType: 0
-  completedFlag: 
+  completedFlag: Grandpa_Talk1_Done
   description: 
-  plotID: 
+  plotID: Grandpa_Car1_Talk1
   miniGameID: 
   setFlagKey: 
   setFlagValue: 0
   unlockNPCKey: 
   branches: []
-  defaultNextNode: {fileID: 0}
+  defaultNextNode: {fileID: 11400000, guid: e15f080094f8aee4ba2f84100f0541c1, type: 2}
   preConditions: []

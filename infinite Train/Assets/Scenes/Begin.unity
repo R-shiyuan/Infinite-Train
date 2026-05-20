@@ -10334,7 +10334,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   startButton: {fileID: 1170290780}
-  quitButton: {fileID: 0}
+  quitButton: {fileID: 859814803}
 --- !u!114 &1219102732
 MonoBehaviour:
   m_ObjectHideFlags: 0
