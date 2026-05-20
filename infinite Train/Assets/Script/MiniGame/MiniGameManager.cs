@@ -36,6 +36,20 @@ public class MiniGameManager : MonoBehaviour
     /// <param name="onComplete">小游戏完成后的回调（在返回场景加载完成后执行）</param>
     public void Play(string gameID, string returnScene, Action onComplete)
     {
+        if (isPlaying || isLoading || !string.IsNullOrEmpty(currentGameID))
+        {
+            Debug.LogWarning($"Play: 强制清理上一次小游戏 {currentGameID} 的残留状态");
+            // 取消可能残留的场景加载事件订阅
+            SceneManager.sceneLoaded -= OnReturnSceneLoaded;
+            SceneManager.sceneLoaded -= OnCancelSceneLoaded;
+            // 重置所有状态变量
+            isPlaying = false;
+            isLoading = false;
+            currentGameID = null;
+            returnSceneName = null;
+            onCompleteCallback = null;
+        }
+
         if (isLoading)
         {
             Debug.LogWarning("Play: 上次小游戏未正常完成，强制清理状态");
@@ -115,6 +129,7 @@ public class MiniGameManager : MonoBehaviour
             isLoading = false;
             // 注意：可能还需要清理之前的订阅
             SceneManager.sceneLoaded -= OnReturnSceneLoaded;
+            SceneManager.sceneLoaded -= OnCancelSceneLoaded;
         }
         isLoading = true;
 
