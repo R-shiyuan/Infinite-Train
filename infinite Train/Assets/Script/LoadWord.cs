@@ -26,10 +26,13 @@ public class LoadWord : MonoBehaviour
     private TextMeshProUGUI text;
     private Coroutine showCoroutine;
 
+    private AudioSource audioSource;
+
     private void Awake()
     {
         // 自动寻找当前物体子物体上的 TMP 文本组件。
         text = GetComponentInChildren<TextMeshProUGUI>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void Start()
@@ -84,6 +87,9 @@ public class LoadWord : MonoBehaviour
                 {
                     yield return null;
                 }
+
+                //产生声音
+                audioSource.Play();
             }
 
             // 当前段落显示完后，停一下再进入下一段。
