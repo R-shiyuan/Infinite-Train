@@ -40,6 +40,11 @@ public class StoryManager : MonoBehaviour
     /// <param name="caller">触发该节点的 NPC（可选，对话类节点需要）</param>
     public void TriggerNode(StoryNode node, NPC caller = null)
     {
+        Debug.Log($"TriggerNode 入口: node={node?.nodeID}, isExecuting={isExecuting}, caller={caller?.name}");
+        if (isExecuting) { Debug.LogWarning("正在执行剧情节点，稍后重试"); return; }
+        if (node == null) { Debug.LogError("TriggerNode 参数 node 为空"); if (caller != null) caller.EndConversation(); return; }
+        if (completedNodes.Contains(node.nodeID)) { Debug.Log($"节点 {node.nodeID} 已完成，忽略触发"); if (caller != null) caller.EndConversation(); return; }
+        if (!CheckConditions(node.preConditions)) { Debug.Log($"节点 {node.nodeID} 前置条件不满足，无法触发"); if (caller != null) caller.EndConversation(); return; }
         if (isExecuting)
         {
             Debug.LogWarning("正在执行剧情节点，稍后重试");
@@ -73,19 +78,29 @@ public class StoryManager : MonoBehaviour
 
     private void ExecuteNode(StoryNode node)
     {
+
         isExecuting = true;
 
         switch (node.nodeType)
         {
             case NodeType.Dialogue:
+                Debug.Log($"ExecuteNode Dialogue: plotID={node.plotID}, caller={currentCaller?.name}");
                 if (currentCaller == null)
                 {
                     Debug.LogError("Dialogue 节点需要传入 NPC caller，无法播放对话");
                     OnNodeComplete(node);
                     return;
                 }
+                if (DialogueSequenceController.Instance == null)
+                {
+                    Debug.LogError("DialogueSequenceController.Instance 为空！");
+                    OnNodeComplete(node);
+                    return;
+                }
+                Debug.Log("即将调用 DialogueSequenceController.StartPlot");
                 DialogueSequenceController.Instance.StartPlot(currentCaller, node.plotID, () =>
                 {
+                    Debug.Log("Dialogue 回调执行");
                     if (!string.IsNullOrEmpty(node.completedFlag))
                         GlobalManager.Instance.SetWorldState(node.completedFlag, true);
                     OnNodeComplete(node);

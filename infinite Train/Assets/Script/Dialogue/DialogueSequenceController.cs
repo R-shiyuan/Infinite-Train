@@ -26,6 +26,7 @@ public class DialogueSequenceController : MonoBehaviour
     /// </summary>
     public void StartPlot(NPC npc, string plotID, Action onComplete)
     {
+        Debug.Log($"StartPlot called: npc={npc?.name}, plotID={plotID}");
         if (npc == null)
         {
             Debug.LogError("DialogueSequenceController: NPC 为空");
@@ -39,6 +40,7 @@ public class DialogueSequenceController : MonoBehaviour
 
         // 1. 查找最近的窗口
         Transform window = FindNearestWindow(npc);
+        Debug.Log($"FindNearestWindow result: {window != null}");
         if (window == null)
         {
             Debug.LogWarning("未找到车窗（Tag=Window），直接开始对话");
@@ -48,6 +50,7 @@ public class DialogueSequenceController : MonoBehaviour
 
         // 2. 从 CSV 获取背景 ID
         string bgID = CSVManager.Instance.GetBackgroundID(plotID);
+        Debug.Log($"GetBackgroundID result: {bgID}");
         if (string.IsNullOrEmpty(bgID))
         {
             Debug.LogWarning($"剧情 {plotID} 未配置背景（CSV 中无对应 BD_ID），直接开始对话");
@@ -64,7 +67,7 @@ public class DialogueSequenceController : MonoBehaviour
             StartDialogue();
             return;
         }
-
+        Debug.Log("即将播放车窗动画");
         // 4. 播放车窗动画，动画结束后启动对话
         // 注意：CinemaTransitionManager.Play 的第三个参数应为 Action onReady
         // 如果你当前的 CinemaTransitionManager 没有该重载，请按之前指导添加
@@ -76,6 +79,7 @@ public class DialogueSequenceController : MonoBehaviour
     /// </summary>
     private void StartDialogue()
     {
+        Debug.Log($"StartDialogue called: currentPlotID={currentPlotID}");
         if (string.IsNullOrEmpty(currentPlotID))
         {
             Debug.LogError("DialogueSequenceController: 没有有效的 plotID 可以播放");

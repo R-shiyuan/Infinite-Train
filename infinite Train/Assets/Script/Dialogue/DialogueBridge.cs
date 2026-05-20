@@ -29,6 +29,7 @@ public class DialogueBridge : MonoBehaviour
     //========================================================
     public void PlayPlot(string plotID, Action callback)
     {
+        Debug.Log($"PlayPlot called: plotID={plotID}, isPlaying={isPlaying}");
         if (isPlaying)
         {
             Debug.LogWarning("DialogueBridge: 当前正在播放剧情，忽略新请求");
