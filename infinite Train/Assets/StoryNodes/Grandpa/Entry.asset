@@ -24,9 +24,29 @@ MonoBehaviour:
   branches:
   - conditions:
     - type: 0
-      key: 
+      key: Grandpa_Talk1_Done
       requiredStep: 0
       expectedValue: 0
-    targetNode: {fileID: 0}
+    targetNode: {fileID: 11400000, guid: 15b58a0da85e70946b0dd3dcf11a8025, type: 2}
+  - conditions:
+    - type: 0
+      key: Grandpa_Game1_Done
+      requiredStep: 0
+      expectedValue: 1
+    - type: 0
+      key: Grandpa_Talk2_Done
+      requiredStep: 0
+      expectedValue: 0
+    targetNode: {fileID: 11400000, guid: 46936256c57e7ed4e8acd9c2a67593f2, type: 2}
+  - conditions:
+    - type: 0
+      key: Parent_Car2_Talk3_Done
+      requiredStep: 0
+      expectedValue: 1
+    - type: 0
+      key: Grandpa_Talk3_Done
+      requiredStep: 0
+      expectedValue: 0
+    targetNode: {fileID: 11400000, guid: 8fc127906f201b04ea376c91e3757cd8, type: 2}
   defaultNextNode: {fileID: 0}
   preConditions: []
