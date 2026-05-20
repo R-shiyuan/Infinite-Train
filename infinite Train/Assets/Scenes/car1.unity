@@ -300,6 +300,10 @@ PrefabInstance:
       propertyPath: unlockedKey
       value: Parent_Car2_Unlocked
       objectReference: {fileID: 0}
+    - target: {fileID: 8428198380402894657, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: npcStoryNode
+      value: 
+      objectReference: {fileID: 11400000, guid: 0a683cf0defdea046a426c6e1a6bfb6f, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

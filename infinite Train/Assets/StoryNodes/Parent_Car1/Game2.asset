@@ -15,12 +15,12 @@ MonoBehaviour:
   nodeID: Parent_Car1_Game2
   nodeType: 1
   completedFlag: Parent_Game2_Done
-  description: 
+  description: "\u6CA1\u6709"
   plotID: 
   miniGameID: WashClothes
   setFlagKey: 
   setFlagValue: 0
   unlockNPCKey: 
   branches: []
-  defaultNextNode: {fileID: 11400000, guid: 5787aa34af0437a459c3d94b303b9975, type: 2}
+  defaultNextNode: {fileID: 11400000, guid: c2c45bb34ef86f1439ccbd5dce3ec276, type: 2}
   preConditions: []
