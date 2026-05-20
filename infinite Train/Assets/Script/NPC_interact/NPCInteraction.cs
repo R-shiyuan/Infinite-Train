@@ -4,21 +4,18 @@ public class NPCInteraction : MonoBehaviour, Interactable
 {
     private NPC npc;
 
-    [Header("¾çÇé½Úµã£¨StoryManager£©")]
+    [Header("ï¿½ï¿½ï¿½ï¿½Úµã£¨StoryManagerï¿½ï¿½")]
     public StoryNode npcStoryNode;
 
-    void Awake()
+    private void Awake()
     {
         npc = GetComponent<NPC>();
     }
 
     public void OnInteract()
     {
-        if (npc == null)
-        {
-            Debug.LogError("NPC ²»´æÔÚ");
-            return;
-        }
+        if (npc == null || controller == null) return;
+        if (!gameObject.activeInHierarchy) return;
 
         if (!npc.CanInteract())
         {
@@ -27,7 +24,7 @@ public class NPCInteraction : MonoBehaviour, Interactable
 
         if (npcStoryNode == null)
         {
-            Debug.LogError($"NPC {name} Î´ÅäÖÃ StoryNode");
+            Debug.LogError($"NPC {name} Î´ï¿½ï¿½ï¿½ï¿½ StoryNode");
             return;
         }
         Debug.Log($"StoryManager.Instance before call: {StoryManager.Instance}");

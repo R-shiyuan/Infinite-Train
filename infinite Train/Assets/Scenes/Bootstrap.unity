@@ -716,7 +716,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2111581302539854191, guid: cde502a48cc67fa4abb27eae2ec0b3e3, type: 3}
       propertyPath: m_Name
-      value: GlobalManager
+      value: StoryManager
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1,15 +1,17 @@
-using UnityEngine;
 using System.Collections;
+using UnityEngine;
 
 public class PresenceController : MonoBehaviour
 {
-    [Header("ÉèÖÃÌõ¼ş")]
-    public string objectID;
-    public string finishedKey;
-    public string unlockedKey;
+    [Header("å®Œæˆåéšè—ï¼ˆStageIDï¼‰")]
+    public string finishedStageID;
+
+    [Header("æœªè§£é”ä¸æ˜¾ç¤ºï¼ˆStageIDï¼‰")]
+    public string unlockStageID;
 
     private bool hasProcessedDisappearance = false;
     private bool isFading = false;
+
     private Collider2D myCollider;
     private SpriteRenderer sr;
 
@@ -19,43 +21,17 @@ public class PresenceController : MonoBehaviour
         sr = GetComponentInChildren<SpriteRenderer>();
     }
 
-    private IEnumerator Start()
+    private void Start()
     {
-        yield return null;
-
-        if (GlobalManager.Instance != null)
-        {
-            GlobalManager.Instance.OnWorldStateChanged += HandleStateChanged;
-
-            // --- ºËĞÄÓÅ»¯µã£º³õÊ¼»¯Ê±µÄË²Ê±¼ì²é ---
-            bool isFinished = GlobalManager.Instance.GetWorldState(finishedKey);
-            if (isFinished)
-            {
-                // Èç¹ûÒÑÍê³É£¬Ö±½ÓÒş²Ø£¬±ê¼ÇÎªÒÑ´¦Àí£¬²»²¥·Åµ­³ö
-                hasProcessedDisappearance = true;
-                if (sr != null) sr.enabled = false;
-                if (myCollider != null) myCollider.enabled = false;
-            }
-            else
-            {
-                CheckPresence();
-            }
-        }
+        InvokeRepeating(nameof(CheckPresence), 0f, 0.5f);
     }
 
-    private void OnDisable()
+    public void CheckPresence()
     {
-        if (GlobalManager.Instance != null)
-            GlobalManager.Instance.OnWorldStateChanged -= HandleStateChanged;
-    }
+        if (StoryManager.Instance == null) return;
 
-    private void HandleStateChanged(string key, bool value)
-    {
-        if (key == finishedKey || key == unlockedKey)
-        {
-            CheckPresence();
-        }
-    }
+        bool finished = !string.IsNullOrEmpty(finishedStageID)
+                        && StoryManager.Instance.HasStagePlayed(finishedStageID);
 
     public void CheckPresence()
     {
@@ -64,40 +40,40 @@ public class PresenceController : MonoBehaviour
         Debug.Log($"[Presence] {name} finishedKey={finishedKey} isFinished={isFinished}, unlockedKey={unlockedKey} isUnlocked={isUnlocked}");
         if (isFinished)
         {
-            // Èç¹û»¹Ã»µ­³ö¹ı£¬Ôò´¥·¢µ­³ö£»·ñÔòÖ±½Ó±£³ÖÒş²Ø
             if (!hasProcessedDisappearance && !isFading)
             {
                 hasProcessedDisappearance = true;
                 StartCoroutine(FadeOutAndDisable());
             }
+            return;
         }
-        else
-        {
-            // ÖØÖÃ×´Ì¬
-            hasProcessedDisappearance = false;
-            if (myCollider != null) myCollider.enabled = isUnlocked;
-            if (sr != null) sr.enabled = isUnlocked;
-            gameObject.SetActive(true);
-        }
+
+        bool visible = unlocked;
+
+        if (myCollider != null) myCollider.enabled = visible;
+        if (sr != null) sr.enabled = visible;
     }
 
     private IEnumerator FadeOutAndDisable()
     {
         isFading = true;
-        float duration = 1.0f;
-        float elapsed = 0;
-        Color startColor = sr.color;
 
-        while (elapsed < duration)
+        float duration = 1f;
+        float t = 0f;
+
+        Color c = sr.color;
+
+        while (t < duration)
         {
-            elapsed += Time.deltaTime;
-            float alpha = Mathf.Lerp(1, 0, elapsed / duration);
-            sr.color = new Color(startColor.r, startColor.g, startColor.b, alpha);
+            t += Time.deltaTime;
+            float a = Mathf.Lerp(1, 0, t / duration);
+            sr.color = new Color(c.r, c.g, c.b, a);
             yield return null;
         }
 
         if (sr != null) sr.enabled = false;
         if (myCollider != null) myCollider.enabled = false;
+
         isFading = false;
     }
 }
