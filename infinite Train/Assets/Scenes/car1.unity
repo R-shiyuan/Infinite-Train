@@ -294,7 +294,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
       propertyPath: finishedKey
-      value: Parent_D2_Finished
+      value: Parent_Completed
+      objectReference: {fileID: 0}
+    - target: {fileID: 7346602352500216678, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: unlockedKey
+      value: Parent_Car2_Unlocked
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
