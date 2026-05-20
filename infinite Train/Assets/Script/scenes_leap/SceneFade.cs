@@ -7,6 +7,7 @@ public class SceneFade : MonoBehaviour
 {
     public static SceneFade Instance;
     public static string currentSceneName;
+    public static System.Action OnFadeInComplete;
 
     [Header("淡入淡出时间")]
     public float fadeDuration = 0.6f;
@@ -43,39 +44,63 @@ public class SceneFade : MonoBehaviour
 
     public void LoadScene(string sceneName)
     {
+        Debug.Log($"SceneFade.LoadScene 被调用，目标场景: {sceneName}");
         StartCoroutine(LoadSceneRoutine(sceneName));
     }
 
     IEnumerator LoadSceneRoutine(string sceneName)
     {
+        Debug.Log("LoadSceneRoutine 开始");
         fadeCanvasGroup.blocksRaycasts = true;
         yield return PlayFadeOut();
+        Debug.Log("淡出完成，开始加载场景: " + sceneName);
         SceneManager.LoadScene(sceneName);
     }
 
     public IEnumerator PlayFadeOut()
     {
+        // 记录原始时间缩放，动画期间强制为1
+        float originalTimeScale = Time.timeScale;
+        Time.timeScale = 1f;
+
         float t = 0;
         while (t < fadeDuration)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;   // 不受 timeScale 影响
             fadeCanvasGroup.alpha = Mathf.Lerp(0, 1, t / fadeDuration);
             yield return null;
         }
         fadeCanvasGroup.alpha = 1;
+
+        // 恢复时间缩放（但注意：可能外部期望的是0，不要恢复，而是留给后续逻辑设置）
+        // 为了安全，这里不恢复，让外部自行管理
+        // Time.timeScale = originalTimeScale;
     }
 
     public IEnumerator PlayFadeIn()
     {
+        float originalTimeScale = Time.timeScale;
+        Time.timeScale = 1f;
+
+        Debug.Log("PlayFadeIn 开始，强制 timeScale=1");
         float t = 0;
         while (t < fadeDuration)
         {
-            t += Time.deltaTime;
+            t += Time.unscaledDeltaTime;
             fadeCanvasGroup.alpha = Mathf.Lerp(1, 0, t / fadeDuration);
             yield return null;
         }
         fadeCanvasGroup.alpha = 0;
         fadeCanvasGroup.blocksRaycasts = false;
+
+        // 动画结束后，不要恢复时间缩放，而是让 GameUIManager 的 OnFadeInComplete 来设置暂停（如果需要）
+        // 如果你希望保持原样，可以恢复，但通常动画结束后时间缩放应为 1（否则游戏会卡死）
+        // 这里我们恢复为 originalTimeScale，但 originalTimeScale 可能是 0（如果小游戏场景开始前就暂停了）
+        // 为了保险，恢复为 1（因为小游戏场景通常需要正常运行，暂停由 GameUIManager 控制）
+        // Time.timeScale = originalTimeScale;   // 不要这行，让外部决定
+
+        Debug.Log("PlayFadeIn 完成");
+        OnFadeInComplete?.Invoke();
     }
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
@@ -83,6 +108,8 @@ public class SceneFade : MonoBehaviour
         currentSceneName = scene.name;
         StartCoroutine(PlayFadeIn());
     }
+
+
 
     // ====================== 自动生成全屏 UI 核心逻辑 ======================
     void CreateFadeUI()

@@ -61,7 +61,7 @@ public class PresenceController : MonoBehaviour
     {
         bool isFinished = GlobalManager.Instance.GetWorldState(finishedKey);
         bool isUnlocked = GlobalManager.Instance.GetWorldState(unlockedKey, true);
-
+        Debug.Log($"[Presence] {name} finishedKey={finishedKey} isFinished={isFinished}, unlockedKey={unlockedKey} isUnlocked={isUnlocked}");
         if (isFinished)
         {
             // 如果还没淡出过，则触发淡出；否则直接保持隐藏

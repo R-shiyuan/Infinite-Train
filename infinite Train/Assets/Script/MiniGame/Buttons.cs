@@ -9,7 +9,7 @@ public class Buttons : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
     }
     public void Again()
     {
@@ -17,7 +17,19 @@ public class Buttons : MonoBehaviour
     }
     public void Next()
     {
-        SceneManager.LoadScene(nextSceneName); 
+        // 从当前场景名称中提取 gameID（假设场景名格式为 "Scene_Game_XXX"）
+        Time.timeScale = 1.0f;
+        string sceneName = SceneManager.GetActiveScene().name;
+        string prefix = "Scene_Game_";
+        if (sceneName.StartsWith(prefix))
+        {
+            string gameID = sceneName.Substring(prefix.Length);
+            MiniGameManager.Instance.FinishGame(gameID);
+        }
+        else
+        {
+            Debug.LogError($"当前场景 {sceneName} 不是小游戏场景，无法自动提取 gameID");
+        }
     }
     public void OkIGetIt()
     {

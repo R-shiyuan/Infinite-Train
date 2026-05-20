@@ -3,12 +3,13 @@ using UnityEngine;
 public class NPCInteraction : MonoBehaviour, Interactable
 {
     private NPC npc;
-    private NPCPlotController plotController;
+
+    [Header("剧情节点（StoryManager）")]
+    public StoryNode npcStoryNode;
 
     void Awake()
     {
         npc = GetComponent<NPC>();
-        plotController = GetComponent<NPCPlotController>();
     }
 
     public void OnInteract()
@@ -24,14 +25,13 @@ public class NPCInteraction : MonoBehaviour, Interactable
             return;
         }
 
-        if (plotController == null)
+        if (npcStoryNode == null)
         {
-            Debug.LogError("NPCPlotController 不存在");
+            Debug.LogError($"NPC {name} 未配置 StoryNode");
             return;
         }
-
+        Debug.Log($"StoryManager.Instance before call: {StoryManager.Instance}");
         npc.BeginConversation();
-
-        plotController.OnNPCClick();
+        StoryManager.Instance.TriggerNode(npcStoryNode, npc);
     }
 }

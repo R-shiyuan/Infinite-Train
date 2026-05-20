@@ -263,6 +263,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4573348026803808605, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: interactLockFlag
+      value: Parent_Interact_Locked
+      objectReference: {fileID: 0}
+    - target: {fileID: 8428198380402894657, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
+      propertyPath: npcStoryNode
+      value: 
+      objectReference: {fileID: 11400000, guid: e4e9b23d3633c40418abe11cd6c73c3d, type: 2}
     - target: {fileID: 8646193456304038129, guid: c4f1a31895305e44eaf8a077e8cb4187, type: 3}
       propertyPath: _serializedBlackboard
       value: '{"_variables":{"plotID":{"_value":"parent_D1_0","_name":"plotID","_id":"880c018c-9b6a-4af5-bcf3-e36dd69b0f9d","$type":"NodeCanvas.Framework.Variable`1[[System.String,
