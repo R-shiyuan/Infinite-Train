@@ -36,12 +36,6 @@ public class MiniGameManager : MonoBehaviour
     /// <param name="onComplete">小游戏完成后的回调（在返回场景加载完成后执行）</param>
     public void Play(string gameID, string returnScene, Action onComplete)
     {
-        if (isLoading)
-        {
-            Debug.LogWarning("Play: 上次小游戏未正常完成，强制清理状态");
-            SceneManager.sceneLoaded -= OnReturnSceneLoaded;
-            isLoading = false;
-        }
         if (isPlaying)
         {
             Debug.LogWarning($"MiniGameManager: 小游戏 [{currentGameID}] 尚未结束，无法开始新的 [{gameID}]");
@@ -108,14 +102,7 @@ public class MiniGameManager : MonoBehaviour
         completedGames.Add(gameID);
         Debug.Log($"MiniGameManager: 小游戏 [{gameID}] 已完成");
 
-        if (isLoading)
-        {
-            Debug.LogWarning($"FinishGame: isLoading 为 true，但当前游戏 {gameID} 需要完成，强制重置状态");
-            // 强制重置，避免卡死
-            isLoading = false;
-            // 注意：可能还需要清理之前的订阅
-            SceneManager.sceneLoaded -= OnReturnSceneLoaded;
-        }
+        if (isLoading) return;
         isLoading = true;
 
         // 在返回场景加载前，设置自定义出生点（PlayerSceneSpawn 会使用这个位置）

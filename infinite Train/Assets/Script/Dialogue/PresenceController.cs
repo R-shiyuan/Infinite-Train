@@ -3,10 +3,10 @@ using UnityEngine;
 
 public class PresenceController : MonoBehaviour
 {
-    [Header("å®Œæˆåéšè—ï¼ˆStageIDï¼‰")]
+    [Header("Íê³ÉºóÒş²Ø£¨StageID£©")]
     public string finishedStageID;
 
-    [Header("æœªè§£é”ä¸æ˜¾ç¤ºï¼ˆStageIDï¼‰")]
+    [Header("Î´½âËø²»ÏÔÊ¾£¨StageID£©")]
     public string unlockStageID;
 
     private bool hasProcessedDisappearance = false;
@@ -33,12 +33,10 @@ public class PresenceController : MonoBehaviour
         bool finished = !string.IsNullOrEmpty(finishedStageID)
                         && StoryManager.Instance.HasStagePlayed(finishedStageID);
 
-    public void CheckPresence()
-    {
-        bool isFinished = GlobalManager.Instance.GetWorldState(finishedKey);
-        bool isUnlocked = GlobalManager.Instance.GetWorldState(unlockedKey, true);
-        Debug.Log($"[Presence] {name} finishedKey={finishedKey} isFinished={isFinished}, unlockedKey={unlockedKey} isUnlocked={isUnlocked}");
-        if (isFinished)
+        bool unlocked = string.IsNullOrEmpty(unlockStageID)
+                        || StoryManager.Instance.HasStagePlayed(unlockStageID);
+
+        if (finished)
         {
             if (!hasProcessedDisappearance && !isFading)
             {
