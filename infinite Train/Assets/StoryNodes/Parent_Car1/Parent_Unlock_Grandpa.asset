@@ -22,5 +22,5 @@ MonoBehaviour:
   setFlagValue: 0
   unlockNPCKey: Grandpa_Unlocked
   branches: []
-  defaultNextNode: {fileID: 0}
+  defaultNextNode: {fileID: 11400000, guid: 9b32230d24bcaac44bbd31817be0cfce, type: 2}
   preConditions: []

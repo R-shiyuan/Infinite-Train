@@ -97,7 +97,7 @@ Parent_Car1_Talk2,36,Hero,黎雁,Normal,None,Monologue,那不是做错事比做�
 Parent_Car1_Talk2,37,Hero,黎雁,Normal,None,Monologue,当然啦，错事是错的
 Parent_Car1_Talk2,38,Hero,黎雁,Normal,None,Monologue,对的事才是对的
 Parent_Car1_Talk2,39,Hero,黎雁,Normal,Right,Dialogue,所以我现在还是去洗衣服比较好
-Parent_Car1_Talk2,40,Parent,父母,Normal,None,Dialogue,【父】对，就是
+Parent_Car1_Talk2,40,Parent,父母,Normal,Left,Dialogue,【父】对，就是
 Parent_Car1_Talk2,41,Hero,黎雁,Normal,None,Monologue,对的事为什么做起来总是而更困难呢
 Parent_Car1_Talk2,42,Hero,黎雁,Normal,None,Monologue,人又必须去做对的事
 Parent_Car1_Talk2,43,Hero,黎雁,Normal,None,Monologue,那人不就总是挑选着更困难的事在做吗
