@@ -9,7 +9,7 @@ public class Buttons : MonoBehaviour
 
     private void Start()
     {
-        Time.timeScale = 0f;
+        //Time.timeScale = 0f;
     }
     public void Again()
     {
