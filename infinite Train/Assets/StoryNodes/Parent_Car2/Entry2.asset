@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4091ea6d48067ec44aa120a4bc3ddfb7, type: 3}
+  m_Name: Entry2
+  m_EditorClassIdentifier: 
+  nodeID: Parent_Car2_Entry
+  nodeType: 4
+  completedFlag: 
+  description: 
+  plotID: 
+  miniGameID: 
+  setFlagKey: 
+  setFlagValue: 0
+  unlockNPCKey: 
+  branches:
+  - conditions:
+    - type: 0
+      key: Parent_Game3_Done
+      requiredStep: 0
+      expectedValue: 0
+    targetNode: {fileID: 11400000, guid: 30cdc7dbad71b454494a9164e7c851dd, type: 2}
+  - conditions:
+    - type: 0
+      key: Parent_Game3_Done
+      requiredStep: 0
+      expectedValue: 1
+    - type: 0
+      key: Parent_Talk4_Done
+      requiredStep: 0
+      expectedValue: 0
+    - type: 0
+      key: Grandpa_Talk3_Done
+      requiredStep: 0
+      expectedValue: 1
+    targetNode: {fileID: 11400000, guid: 9255fd21f6fb79645ba566d5d597c904, type: 2}
+  defaultNextNode: {fileID: 0}
+  preConditions: []
