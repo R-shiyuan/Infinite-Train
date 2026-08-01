@@ -14,6 +14,18 @@ public class NextScene_1c : MonoBehaviour
     }
     public void NextScene()
     {
-        SceneManager.LoadScene(nextSceneName);
+        string sceneName = SceneManager.GetActiveScene().name;
+        const string prefix = "Scene_Game_";
+
+        if (MiniGameManager.Instance != null && sceneName.StartsWith(prefix))
+        {
+            MiniGameManager.Instance.FinishGame(sceneName.Substring(prefix.Length));
+            return;
+        }
+
+        if (!string.IsNullOrEmpty(nextSceneName))
+        {
+            SceneManager.LoadScene(nextSceneName);
+        }
     }
 }

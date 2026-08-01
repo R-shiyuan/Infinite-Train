@@ -27,6 +27,6 @@ public class BootstrapLoader : MonoBehaviour
             yield return null;
         }
 
-        SceneManager.LoadScene("car-start");
+        SceneManager.LoadScene("car-1");
     }
 }

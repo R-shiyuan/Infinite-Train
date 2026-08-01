@@ -16,8 +16,8 @@ MonoBehaviour:
   nodeType: 1
   completedFlag: Parent_Game3_Done
   description: 
-  plotID: Exam
-  miniGameID: 
+  plotID: 
+  miniGameID: Exam
   setFlagKey: 
   setFlagValue: 0
   unlockNPCKey: 

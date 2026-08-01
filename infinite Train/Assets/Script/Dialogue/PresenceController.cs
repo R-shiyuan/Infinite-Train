@@ -16,9 +16,9 @@ public class PresenceController : MonoBehaviour
     private bool isFading = false;
 
     private Collider2D myCollider;
-    private SpriteRenderer sr;
+    private SpriteRenderer[] spriteRenderers;
 
-    private Color originalColor;
+    private Color[] originalColors;
 
     //========================================================
     // 初始化
@@ -28,11 +28,26 @@ public class PresenceController : MonoBehaviour
     {
         myCollider = GetComponent<Collider2D>();
 
-        sr = GetComponentInChildren<SpriteRenderer>();
+        spriteRenderers = GetComponentsInChildren<SpriteRenderer>(true);
 
-        if (sr != null)
+        originalColors = new Color[spriteRenderers.Length];
+
+        for (int i = 0; i < spriteRenderers.Length; i++)
         {
-            originalColor = sr.color;
+            originalColors[i] = spriteRenderers[i].color;
+        }
+
+        if (!string.IsNullOrEmpty(unlockedKey))
+        {
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                spriteRenderers[i].enabled = false;
+            }
+
+            if (myCollider != null)
+            {
+                myCollider.enabled = false;
+            }
         }
     }
 
@@ -50,7 +65,7 @@ public class PresenceController : MonoBehaviour
         GlobalManager.Instance.OnWorldStateChanged += HandleStateChanged;
 
         // 初始检查
-        CheckPresence();
+        CheckPresence(false);
     }
 
     private void OnDisable()
@@ -69,7 +84,7 @@ public class PresenceController : MonoBehaviour
     {
         if (key == finishedKey || key == unlockedKey)
         {
-            CheckPresence();
+            CheckPresence(true);
         }
     }
 
@@ -78,6 +93,11 @@ public class PresenceController : MonoBehaviour
     //========================================================
 
     public void CheckPresence()
+    {
+        CheckPresence(true);
+    }
+
+    private void CheckPresence(bool allowFade)
     {
         if (GlobalManager.Instance == null)
             return;
@@ -114,6 +134,13 @@ public class PresenceController : MonoBehaviour
 
         if (isFinished)
         {
+            if (!allowFade)
+            {
+                HideImmediately();
+                hasProcessedDisappearance = true;
+                return;
+            }
+
             if (!hasProcessedDisappearance && !isFading)
             {
                 hasProcessedDisappearance = true;
@@ -132,12 +159,12 @@ public class PresenceController : MonoBehaviour
 
         gameObject.SetActive(true);
 
-        if (sr != null)
+        for (int i = 0; i < spriteRenderers.Length; i++)
         {
-            sr.enabled = isUnlocked;
+            spriteRenderers[i].enabled = isUnlocked;
 
-            // 恢复透明度
-            sr.color = originalColor;
+            // Restore original colors
+            spriteRenderers[i].color = originalColors[i];
         }
 
         if (myCollider != null)
@@ -150,9 +177,27 @@ public class PresenceController : MonoBehaviour
     // 淡出隐藏
     //========================================================
 
+    private void HideImmediately()
+    {
+        if (spriteRenderers != null)
+        {
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                Color color = spriteRenderers[i].color;
+                spriteRenderers[i].color = new Color(color.r, color.g, color.b, 0f);
+                spriteRenderers[i].enabled = false;
+            }
+        }
+
+        if (myCollider != null)
+        {
+            myCollider.enabled = false;
+        }
+    }
+
     private IEnumerator FadeOutAndDisable()
     {
-        if (sr == null)
+        if (spriteRenderers == null || spriteRenderers.Length == 0)
         {
             if (myCollider != null)
                 myCollider.enabled = false;
@@ -165,7 +210,12 @@ public class PresenceController : MonoBehaviour
         float duration = 1.0f;
         float elapsed = 0f;
 
-        Color startColor = sr.color;
+        Color[] startColors = new Color[spriteRenderers.Length];
+
+        for (int i = 0; i < spriteRenderers.Length; i++)
+        {
+            startColors[i] = spriteRenderers[i].color;
+        }
 
         while (elapsed < duration)
         {
@@ -174,17 +224,25 @@ public class PresenceController : MonoBehaviour
             float alpha =
                 Mathf.Lerp(1f, 0f, elapsed / duration);
 
-            sr.color = new Color(
-                startColor.r,
-                startColor.g,
-                startColor.b,
-                alpha
-            );
+            for (int i = 0; i < spriteRenderers.Length; i++)
+            {
+                Color startColor = startColors[i];
+
+                spriteRenderers[i].color = new Color(
+                    startColor.r,
+                    startColor.g,
+                    startColor.b,
+                    alpha
+                );
+            }
 
             yield return null;
         }
 
-        sr.enabled = false;
+        foreach (SpriteRenderer spriteRenderer in spriteRenderers)
+        {
+            spriteRenderer.enabled = false;
+        }
 
         if (myCollider != null)
         {

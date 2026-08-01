@@ -34,6 +34,16 @@ MonoBehaviour:
       requiredStep: 0
       expectedValue: 1
     - type: 0
+      key: Grandpa_Talk3_Done
+      requiredStep: 0
+      expectedValue: 0
+    targetNode: {fileID: 11400000, guid: 8d2b0709c66e21d47a1bb5bfc7719ae0, type: 2}
+  - conditions:
+    - type: 0
+      key: Parent_Game3_Done
+      requiredStep: 0
+      expectedValue: 1
+    - type: 0
       key: Parent_Talk4_Done
       requiredStep: 0
       expectedValue: 0

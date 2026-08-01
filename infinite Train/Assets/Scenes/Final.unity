@@ -502,7 +502,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rollSpeed: 100
   waitTime: 25
-  timer: 0
 --- !u!114 &1727317895
 MonoBehaviour:
   m_ObjectHideFlags: 0

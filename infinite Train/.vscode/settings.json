@@ -68,5 +68,6 @@
         "other": true,
         "comments": false,
         "strings": false
-    }
+    },
+    "dotnet.preferCSharpExtension": true
 }

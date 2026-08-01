@@ -21,7 +21,7 @@ public class LoadWord : MonoBehaviour
     public bool playOnStart = true;
 
     // 所有文字播放完后要切换到的场景名。
-    public string nextSceneName = "car-start";
+    public string nextSceneName = "car-1";
 
     private TextMeshProUGUI text;
     private Coroutine showCoroutine;

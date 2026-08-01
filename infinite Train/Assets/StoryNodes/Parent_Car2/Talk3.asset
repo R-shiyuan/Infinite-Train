@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   nodeID: Parent_Car2_Talk3
   nodeType: 0
-  completedFlag: Parent_Talk3_Done
+  completedFlag: Parent_Car2_Talk3_Done
   description: 
   plotID: Parent_Car2_Talk3
   miniGameID: 

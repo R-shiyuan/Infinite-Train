@@ -350,7 +350,7 @@ MonoBehaviour:
   characterInterval: 0.05
   paragraphInterval: 1.2
   playOnStart: 1
-  nextSceneName: car-start
+  nextSceneName: car-1
 --- !u!114 &264391317
 MonoBehaviour:
   m_ObjectHideFlags: 0

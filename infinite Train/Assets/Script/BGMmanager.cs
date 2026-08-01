@@ -8,9 +8,9 @@ public class BGMManager : MonoBehaviour
     [Header("允许持续播放的场景")]
     public string[] allowedScenes =
     {
-        "car-start",
-        "car1",
-        "car2"
+        "car-1",
+        "car-2",
+        "car-3"
     };
 
     private void Awake()

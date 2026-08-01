@@ -13,12 +13,12 @@ MonoBehaviour:
   m_Name: End
   m_EditorClassIdentifier: 
   nodeID: Parent_FinishCar1
-  nodeType: 0
-  completedFlag: Parent_Car1_Completed
+  nodeType: 2
+  completedFlag: 
   description: 
   plotID: 
   miniGameID: 
-  setFlagKey: 
+  setFlagKey: Parent_Car1_Completed
   setFlagValue: 1
   unlockNPCKey: 
   branches: []

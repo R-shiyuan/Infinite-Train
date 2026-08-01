@@ -1032,8 +1032,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   allowedScenes:
-  - car-start
-  - car1
+  - car-1
+  - car-2
   - car-2
 --- !u!4 &1724250503
 Transform:
