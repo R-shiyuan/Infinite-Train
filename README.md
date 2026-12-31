@@ -33,9 +33,9 @@
 | 成员 | 职责 |
 | :--- | :--- |
 | 雪B | 策划 |
-| [识鸢](https://github.com/R-shiyuan) | 主程 |
-| lucking! | 程序 |
+| 识鸢 | 主程 |
 | zzz | 程序 |
+| lucking! | 程序 |
 | Shalark | 程序 |
 | 野鸭 | 美术 |
 | 仙贝贝贝贝贝 | 美术 |
